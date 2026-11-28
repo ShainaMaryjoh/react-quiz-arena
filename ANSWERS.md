@@ -39,4 +39,4 @@ Bug 3:Bug 3: Bonus only added 1 XP instead of 5. The state update used the old X
 
 Bug 4:Bug 4: The badge did not appear immediately because push() changed the original array. I fixed it by using the spread operator to create a new array.
 
-Bug 5:
+Bug 5:Bug 5: A 0 appeared before earning a badge because badges.length && returned 0 when the array was empty. I changed it to badges.length > 0 && to prevent this.
