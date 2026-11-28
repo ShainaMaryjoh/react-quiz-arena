@@ -17,8 +17,9 @@ function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
 
   const {
-    questions,
-    status,
+  questions,
+  allQuestions,
+  status,
     index,
     answer,
     points,
@@ -70,11 +71,12 @@ function App() {
           )}
 
           {status === 'ready' && (
-            <StartScreen
-              count={questions.length}
-              scores={scores}
-              dispatch={dispatch}
-            />
+           <StartScreen
+  count={allQuestions.length}
+  questions={allQuestions}
+  scores={scores}
+  dispatch={dispatch}
+/>
           )}
 
           {status === 'active' && (
