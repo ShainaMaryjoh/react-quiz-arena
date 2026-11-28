@@ -1,10 +1,13 @@
 
+export const SECONDS_PER_QUESTION = 15
+
 export const initialState = {
   questions: [],
   status: 'loading',
   index: 0,
   answer: null,
   points: 0,
+  secondsLeft: 0,
 }
 
 export function quizReducer(state, action) {
@@ -29,6 +32,8 @@ export function quizReducer(state, action) {
         index: 0,
         answer: null,
         points: 0,
+        secondsLeft:
+          state.questions.length * SECONDS_PER_QUESTION,
       }
 
     case 'answer': {
@@ -57,6 +62,22 @@ export function quizReducer(state, action) {
         ...state,
         index: state.index + 1,
         answer: null,
+      }
+
+    case 'tick':
+      if (state.status !== 'active') return state
+
+      if (state.secondsLeft <= 1) {
+        return {
+          ...state,
+          secondsLeft: 0,
+          status: 'finished',
+        }
+      }
+
+      return {
+        ...state,
+        secondsLeft: state.secondsLeft - 1,
       }
 
     case 'restart':
