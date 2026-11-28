@@ -1,6 +1,7 @@
 
-import PlayerCard from './bughunt/PlayerCard.jsx'
 import { useEffect, useReducer } from 'react'
+import PlayerCard from './bughunt/PlayerCard.jsx'
+
 import { quizReducer, initialState } from './quizReducer.js'
 import { useLocalStorage } from './useLocalStorage.js'
 import { SettingsContext } from './SettingsContext.js'
@@ -17,16 +18,19 @@ function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
 
   const {
-  questions,
-  allQuestions,
-  status,
+    questions,
+    allQuestions,
+    status,
     index,
     answer,
     points,
     secondsLeft,
+    lifelineUsed,
+    hiddenOptions,
   } = state
 
   const [scores, setScores] = useLocalStorage('leaderboard', [])
+
   const [difficulty, setDifficulty] = useLocalStorage(
     'difficulty',
     'normal'
@@ -61,7 +65,8 @@ function App() {
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
           <Header />
-<PlayerCard />
+          <PlayerCard />
+
           {status === 'loading' && (
             <Message text="Loading questions..." />
           )}
@@ -71,12 +76,12 @@ function App() {
           )}
 
           {status === 'ready' && (
-           <StartScreen
-  count={allQuestions.length}
-  questions={allQuestions}
-  scores={scores}
-  dispatch={dispatch}
-/>
+            <StartScreen
+              count={allQuestions.length}
+              questions={allQuestions}
+              scores={scores}
+              dispatch={dispatch}
+            />
           )}
 
           {status === 'active' && (
@@ -98,6 +103,8 @@ function App() {
                 answer={answer}
                 isLast={index === questions.length - 1}
                 dispatch={dispatch}
+                lifelineUsed={lifelineUsed}
+                hiddenOptions={hiddenOptions}
               />
             </>
           )}

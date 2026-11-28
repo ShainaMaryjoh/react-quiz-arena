@@ -7,6 +7,8 @@ export const initialState = {
   answer: null,
   points: 0,
   secondsLeft: 0,
+  lifelineUsed: false,
+  hiddenOptions: [],
 }
 
 export function quizReducer(state, action) {
@@ -35,10 +37,14 @@ export function quizReducer(state, action) {
         points: 0,
         secondsLeft:
           state.allQuestions.length * action.secondsPerQuestion,
+        lifelineUsed: false,
+        hiddenOptions: [],
       }
 
     case 'answer': {
       const question = state.questions[state.index]
+
+      if (state.answer !== null) return state
 
       return {
         ...state,
@@ -50,6 +56,24 @@ export function quizReducer(state, action) {
       }
     }
 
+    case 'lifeline': {
+      if (state.lifelineUsed || state.answer !== null) {
+        return state
+      }
+
+      const question = state.questions[state.index]
+
+      const wrongOptions = question.options
+        .map((_, i) => i)
+        .filter((i) => i !== question.answer)
+
+      return {
+        ...state,
+        lifelineUsed: true,
+        hiddenOptions: wrongOptions.slice(0, 2),
+      }
+    }
+
     case 'next':
       return {
         ...state,
@@ -58,6 +82,7 @@ export function quizReducer(state, action) {
             ? state.index
             : state.index + 1,
         answer: null,
+        hiddenOptions: [],
         status:
           state.index === state.questions.length - 1
             ? 'finished'
