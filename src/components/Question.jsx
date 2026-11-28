@@ -21,6 +21,27 @@ function Question({ question, answer, isLast, dispatch }) {
     }
   }, [answer])
 
+  // Answer using keyboard numbers 1–4
+  useEffect(() => {
+    function handleKeyDown(event) {
+      if (answer !== null) return
+
+      const number = Number(event.key)
+
+      if (number >= 1 && number <= 4) {
+        if (question.options[number - 1] !== undefined) {
+          dispatch({ type: 'answer', answer: number - 1 })
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [answer, question.options, dispatch])
+
   const nextLabel = isLast ? 'Finish' : 'Next'
 
   return (
@@ -43,6 +64,7 @@ function Question({ question, answer, isLast, dispatch }) {
               optionClass(i, answer, question.answer)
             }
           >
+            <span className="mr-2 font-bold">{i + 1}.</span>
             {option}
           </button>
         ))}
