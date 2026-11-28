@@ -32,7 +32,11 @@ P10: B, because Header is outside the provider and receives null. Actually: The 
 For each bug: what you saw, why it happened, and how you fixed it.
 
 Bug 1: The page went blank. giveBonus() ran while rendering. I changed it to onClick={giveBonus}.
-Bug 2:
-Bug 3:
-Bug 4:
+
+Bug 2:The name input lost focus when typing. NameField was inside PlayerCard, causing it to remount after every render. I moved it outside and passed the values as props.
+
+Bug 3:Bug 3: Bonus only added 1 XP instead of 5. The state update used the old XP value. I fixed it using a functional state updater to get the latest value.
+
+Bug 4:Bug 4: The badge did not appear immediately because push() changed the original array. I fixed it by using the spread operator to create a new array.
+
 Bug 5:

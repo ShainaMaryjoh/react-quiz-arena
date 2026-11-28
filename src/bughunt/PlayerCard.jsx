@@ -24,10 +24,10 @@ function PlayerCard() {
   }
 
   function addBadge() {
-    setBadges((currentBadges) => [
-      ...currentBadges,
-      'Badge ' + (currentBadges.length + 1),
-    ])
+   setBadges(currentBadges => [
+  ...currentBadges,
+  'Badge ' + (currentBadges.length + 1)
+])
   }
 
   let shownName = name
