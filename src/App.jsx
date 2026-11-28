@@ -1,6 +1,7 @@
 
 import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
+import { useLocalStorage } from './useLocalStorage.js'
 
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
@@ -21,6 +22,19 @@ function App() {
     points,
     secondsLeft,
   } = state
+
+  const [scores, setScores] = useLocalStorage('leaderboard', [])
+
+  function handleSave(name, points) {
+    setScores((currentScores) => [
+      ...currentScores,
+      {
+        id: Date.now(),
+        name,
+        points,
+      },
+    ])
+  }
 
   useEffect(() => {
     let ignore = false
@@ -73,6 +87,7 @@ function App() {
         {status === 'ready' && (
           <StartScreen
             count={questions.length}
+            scores={scores}
             dispatch={dispatch}
           />
         )}
@@ -105,6 +120,8 @@ function App() {
             points={points}
             maxPoints={questions.length * 10}
             timeUp={secondsLeft === 0}
+            scores={scores}
+            onSave={handleSave}
             dispatch={dispatch}
           />
         )}
