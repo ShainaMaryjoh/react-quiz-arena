@@ -1,15 +1,24 @@
 
 import { useReducer, useEffect } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
+
 import Header from './components/Header.jsx'
 import Message from './components/Message.jsx'
 import StartScreen from './components/StartScreen.jsx'
 import Question from './components/Question.jsx'
 import Progress from './components/Progress.jsx'
+import FinishScreen from './components/FinishScreen.jsx'
 
 function App() {
   const [state, dispatch] = useReducer(quizReducer, initialState)
-  const { questions, status, index, answer, points } = state
+
+  const {
+    questions,
+    status,
+    index,
+    answer,
+    points,
+  } = state
 
   useEffect(() => {
     let ignore = false
@@ -18,12 +27,17 @@ function App() {
       try {
         const res = await fetch('/questions.json')
 
-        if (!res.ok) throw new Error('HTTP ' + res.status)
+        if (!res.ok) {
+          throw new Error('HTTP ' + res.status)
+        }
 
         const data = await res.json()
 
         if (!ignore) {
-          dispatch({ type: 'loaded', questions: data })
+          dispatch({
+            type: 'loaded',
+            questions: data,
+          })
         }
       } catch (err) {
         console.error(err)
@@ -73,9 +87,18 @@ function App() {
             <Question
               question={questions[index]}
               answer={answer}
+              isLast={index === questions.length - 1}
               dispatch={dispatch}
             />
           </>
+        )}
+
+        {status === 'finished' && (
+          <FinishScreen
+            points={points}
+            maxPoints={questions.length * 10}
+            dispatch={dispatch}
+          />
         )}
       </main>
     </div>

@@ -2,7 +2,9 @@
 function Progress({ index, total, points, answer }) {
   let done = index
 
-  if (answer !== null) done = index + 1
+  if (answer !== null) {
+    done = index + 1
+  }
 
   return (
     <div className="mb-4">
