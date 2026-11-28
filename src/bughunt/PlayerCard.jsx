@@ -19,7 +19,7 @@ function PlayerCard() {
 
   function giveBonus() {
     for (let i = 0; i < 5; i++) {
-      setXp((currentXp) => currentXp + 1)
+      setXp(currentXp => currentXp + 1)
     }
   }
 
@@ -56,7 +56,7 @@ function PlayerCard() {
 
         <button
           type="button"
-          onClick={addBadge()}
+          onClick={addBadge}
           className="cursor-pointer rounded-lg bg-amber-500 px-3 py-1 font-semibold text-white"
         >
           Earn a badge
