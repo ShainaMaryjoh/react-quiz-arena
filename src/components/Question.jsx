@@ -17,12 +17,11 @@ function Question({ question, answer, isLast, dispatch }) {
 
   useEffect(() => {
     if (answer !== null) {
-      nextRef.current.focus()
+      nextRef.current?.focus()
     }
   }, [answer])
 
-  let nextLabel = 'Next'
-  if (isLast) nextLabel = 'Finish'
+  const nextLabel = isLast ? 'Finish' : 'Next'
 
   return (
     <div className="rounded-xl bg-white p-6 shadow">
@@ -37,7 +36,7 @@ function Question({ question, answer, isLast, dispatch }) {
             type="button"
             disabled={answer !== null}
             onClick={() =>
-              dispatch({ type: 'answer', option: i })
+              dispatch({ type: 'answer', answer: i })
             }
             className={
               'rounded-lg border-2 px-4 py-3 text-left ' +

@@ -1,6 +1,4 @@
 
-export const SECONDS_PER_QUESTION = 15
-
 export const initialState = {
   questions: [],
   status: 'loading',
@@ -12,14 +10,14 @@ export const initialState = {
 
 export function quizReducer(state, action) {
   switch (action.type) {
-    case 'loaded':
+    case 'dataReceived':
       return {
         ...state,
-        questions: action.questions,
+        questions: action.payload,
         status: 'ready',
       }
 
-    case 'failed':
+    case 'dataFailed':
       return {
         ...state,
         status: 'error',
@@ -33,60 +31,54 @@ export function quizReducer(state, action) {
         answer: null,
         points: 0,
         secondsLeft:
-          state.questions.length * SECONDS_PER_QUESTION,
+          state.questions.length * action.secondsPerQuestion,
       }
 
     case 'answer': {
-      if (state.answer !== null) return state
-
       const question = state.questions[state.index]
-      const points =
-        state.points + (action.option === question.answer ? 10 : 0)
 
       return {
         ...state,
-        answer: action.option,
-        points,
+        answer: action.answer,
+        points:
+          action.answer === question.answer
+            ? state.points + (question.points ?? 10)
+            : state.points,
       }
     }
 
     case 'next':
-      if (state.index + 1 === state.questions.length) {
-        return {
-          ...state,
-          status: 'finished',
-        }
-      }
-
       return {
         ...state,
-        index: state.index + 1,
+        index:
+          state.index === state.questions.length - 1
+            ? state.index
+            : state.index + 1,
         answer: null,
+        status:
+          state.index === state.questions.length - 1
+            ? 'finished'
+            : 'active',
       }
 
     case 'tick':
-      if (state.status !== 'active') return state
-
-      if (state.secondsLeft <= 1) {
-        return {
-          ...state,
-          secondsLeft: 0,
-          status: 'finished',
-        }
-      }
-
       return {
         ...state,
-        secondsLeft: state.secondsLeft - 1,
+        secondsLeft: Math.max(0, state.secondsLeft - 1),
+        status:
+          state.secondsLeft <= 1
+            ? 'finished'
+            : state.status,
       }
 
     case 'restart':
       return {
-        ...state,
+        ...initialState,
+        questions: state.questions,
         status: 'ready',
       }
 
     default:
-      throw new Error('Unknown action: ' + action.type)
+      throw new Error(`Unknown action type: ${action.type}`)
   }
 }
