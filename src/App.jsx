@@ -1,4 +1,5 @@
 
+import PlayerCard from './bughunt/PlayerCard.jsx'
 import { useEffect, useReducer } from 'react'
 import { quizReducer, initialState } from './quizReducer.js'
 import { useLocalStorage } from './useLocalStorage.js'
@@ -59,7 +60,7 @@ function App() {
       <div className="min-h-screen bg-stone-100 text-stone-800">
         <main className="mx-auto max-w-xl px-6 py-10">
           <Header />
-
+<PlayerCard />
           {status === 'loading' && (
             <Message text="Loading questions..." />
           )}
